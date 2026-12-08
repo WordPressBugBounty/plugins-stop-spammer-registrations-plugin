@@ -434,7 +434,7 @@ $nonce = wp_create_nonce( 'ss_stopspam_update' );
 			}
 			if ( !empty( $nonce ) && wp_verify_nonce( $nonce, 'ss_stopspam_update' ) ) {
 				if ( array_key_exists( 'killdebug', $_POST ) ) {
-					$f = unlink( $dfile );
+					wp_delete_file( $dfile );
 					echo '<p>File Deleted<p>';
 				}
 			}

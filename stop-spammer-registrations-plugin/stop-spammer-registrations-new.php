@@ -3,7 +3,7 @@
 Plugin Name: Stop Spammers Classic
 Plugin URI: https://damspam.com/
 Description: A simplified, restored, and preserved version of the original Stop Spammers plugin.
-Version: 2026.7
+Version: 2026.8
 Requires at least: 5.0
 Requires PHP: 5.0
 Author: Web Guy
@@ -18,7 +18,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 
 // networking requires a couple of globals
-define( 'SS_VERSION', '2026.7' );
+define( 'SS_VERSION', '2026.8' );
 define( 'SS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SS_PLUGIN_FILE', plugin_dir_path( __FILE__ ) );
 define( 'SS_PLUGIN_DATA', wp_upload_dir()['basedir'] . '/data/' );
@@ -509,16 +509,6 @@ function be_load( $file, $ip, &$stats = array(), &$options = array(), &$post = a
 
 // this should be moved to a dynamic load, perhaps - it is one of the most common things
 function get_post_variables() {
-	if ( isset( $_POST['ss_post_variables_nonce'] ) && !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ss_post_variables_nonce'] ) ), 'ss_post_variables_action' ) ) {
-		return array(
-			'email'   => '',
-			'author'  => '',
-			'pwd'	  => '',
-			'comment' => '',
-			'subject' => '',
-			'url'	  => ''
-		);
-	}
 	// for WordPress and other login and comment programs
 	// need to find: login password comment author email
 	// copied from stop spammers plugin
@@ -531,9 +521,11 @@ function get_post_variables() {
 		'subject' => '',
 		'url'	  => ''
 	);
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Spam checks run on anonymous third-party forms that carry no plugin nonce
 	if ( empty( $_POST ) || !is_array( $_POST ) ) {
 		return $ansa;
 	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Spam checks run on anonymous third-party forms that carry no plugin nonce
 	$p = wp_unslash( $_POST );
 	$search  = array(
 		'email'   => array(

@@ -75,7 +75,8 @@ function ss_file_exists( $filename ) {
 
 function ss_file_delete( $filename ) {
 	$file = SS_PLUGIN_DATA . $filename;
-	return @unlink( $file );
+	wp_delete_file( $file );
+	return !file_exists( $file );
 }
 
 // debug functions
@@ -126,7 +127,7 @@ function sfs_ErrorHandler( $errno, $errmsg, $filename, $linenum ) {
 		case E_NOTICE:
 			$serrno = 'Run-time notices. Indicate that the script encountered something that could indicate an error, but could also happen in the normal course of running a script. ';
 			break;
-		default;
+		default:
 			$serrno = 'Unknown Error Type ' . $errno . '';
 	}
 	if ( strpos( $errmsg, 'modify header information' ) ) {
